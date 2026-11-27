@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio | Dark Pastel Edition</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="creepyBg"></canvas>
+  <div class="crt-overlay"></div>
+
+  <!-- Efek Garis Monitor CRT & Vignette Disturbing -->
+  <div class="crt-overlay"></div>
+  <div class="vignette"></div>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div class="logo">YTTA</div>
+      
+      <!-- Lagu Utama (Danganronpa) -->
+      <video id="bgMusic" src="audio/dangeronpa.mp4" loop preload="auto" playsinline style="display: none;"></video>
+      
+      <!-- Lagu Khusus Saat Stiker Caution Muncul (Ganti 'caution.mp4' dengan nama filemu) -->
+      <audio id="cautionMusic" src="audio/caution.mp3" loop preload="auto"></audio>
+
+      <button id="musicToggleBtn" class="music-btn" aria-label="Putar Lagu">
+        <i class="fas fa-volume-mute"></i> BGM: OFF
+      </button>
+    </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-btn active" data-slide="0">Home</button>
+      <button class="nav-btn" data-slide="1">About Me</button>
+      <button class="nav-btn" data-slide="2">My Class & Skills</button>
+      <button class="nav-btn" data-slide="3">My Project</button>
+      <button class="nav-btn" data-slide="4">Achievements</button>
+      <button class="nav-btn" data-slide="5">Contact</button>
+    </nav>
+  </header>
+
+  <!-- Indikator Titik di Samping -->
+  <aside class="slide-dots" id="slideDots">
+    <span class="dot active" data-slide="0" title="Home"></span>
+    <span class="dot" data-slide="1" title="About Me"></span>
+    <span class="dot" data-slide="2" title="My Class & Skills"></span>
+    <span class="dot" data-slide="3" title="My Project"></span>
+    <span class="dot" data-slide="4" title="Achievements"></span>
+    <span class="dot" data-slide="5" title="Contact"></span>
+  </aside>
+
+  <!-- Container Utama (Sistem Slide) -->
+  <main class="slides-wrapper" id="slidesWrapper">
+
+    <!-- SLIDE 1: HOME -->
+    <section class="slide active" id="home">
+      <div class="slide-inner home-grid">
+        <div class="photo-box">
+          <img src="img/profile.jpeg" alt="Foto Profil">
+          <span class="rec-badge">REC ● 00:04:19</span>
+        </div>
+        <div class="intro-box">
+          <p class="terminal-tag">Subject masih lengkap</p>
+          <h1 class="glitch-name">Dzakiyah Afifatunnisa</h1>
+          <p class="tagline">"Petunjuk: 4 bersaudara, 3 cewek 1 cowok, dan aku cwk"</p>
+          <div class="cta-group">
+            <button class="btn-main" onclick="goToSlide(3)">Lihat Portofolio <i class="fas fa-arrow-right"></i></button>
+            <button class="btn-ghost" onclick="goToSlide(1)">Mau kenalan?</button>
+          </div>
+          <p class="nav-hint"><i class="fas fa-hand-pointer"></i> Klik tombol, geser layar, scroll, atau tekan panah keyboard untuk lanjut</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: ABOUT ME -->
+    <section class="slide" id="about">
+      <div class="slide-inner">
+        <h2 class="slide-title">MEEEE</h2>
+        <div class="two-col">
+          <article class="panel">
+            <h3><i class="fas fa-user-secret"></i> Biodata</h3>
+            <ul class="data-list">
+              <li><span>Nama:</span> Dzakiyah Afifatunnisa</li>
+              <li><span>TTL:</span> Sangatta, 03 feb 2010</li>
+              <li><span>Status:</span> Pelajar</li>
+              <li><span>Cita-cita:</span> Pengangguran kaya</li>
+            </ul>
+            <p class="desc-text">
+              Saya punya banyak labi-labi, tapi banyak yg kabur dan mati. Sisa satu yg selamat, tolong doain kesehatan dan keselamatannya yaa. Thank you guys.
+            </p>
+          </article>
+
+          <article class="panel">
+            <h3><i class="fas fa-graduation-cap"></i> Pendidikan</h3>
+            <div class="edu-item">
+              <small>2024 - Sekarang</small>
+              <h4>SMA Thursina IIBS Malang</h4>
+              <p>kelas 11 IPA F (sekarang)</p>
+            </div>
+            <div class="edu-item">
+              <small>2021 - 2024</small>
+              <h4>SMP Thursina IIBS Malang</h4>
+              <p>Mantan anak Xevanna</p>
+            </div>
+            <h3 style="margin-top: 1rem;"><i class="fas fa-eye"></i> Keterangan lanjutan </h3>
+            <div class="chip-list">
+              <span>Susah ingat nama orang</span>
+              <span>Suka ekor tikus yg masih pink</span>
+              <span>Plin plan</span>
+              <span>No wifi = No life</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: MY CLASS & SKILLS -->
+    <section class="slide" id="skills">
+      <div class="slide-inner">
+        <h2 class="slide-title">MY CLASS & SKILLS</h2>
+        <div class="class-strip">
+          <span><i class="fas fa-terminal"></i> MY CLASS: <strong>XI IPA F</strong></span>
+          <span><i class="fas fa-code"></i> FOKUS: <strong>Tingkat suka</strong></span>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <div class="skill-top"><span><i class="fab fa-html5"></i> Advance math</span><span>90%</span></div>
+            <div class="bar"><div class="fill" style="width: 90%"></div></div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-top"><span><i class="fab fa-css3-alt"></i> B.indo</span><span>85%</span></div>
+            <div class="bar"><div class="fill" style="width: 85%"></div></div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-top"><span><i class="fab fa-js"></i> Basic math</span><span>25%</span></div>
+            <div class="bar"><div class="fill" style="width: 25%"></div></div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-top"><span><i class="fas fa-palette"></i> Biology</span><span>50%</span></div>
+            <div class="bar"><div class="fill" style="width: 50%"></div></div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-top"><span><i class="fas fa-file-word"></i> physics</span><span>70%</span></div>
+            <div class="bar"><div class="fill" style="width: 70%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: MY PROJECT -->
+    <section class="slide" id="projects">
+      <div class="slide-inner">
+        <h2 class="slide-title"> MY PROJECT (in techno)</h2>
+        <div class="cards-three">
+          <article class="project-card">
+            <img src="img/figma.jpg" alt="Proyek 1">
+            <div class="p-body">
+              <h3>Figma</h3>
+              <p>Design Tutorial masak indomie ;| </p>
+              <a href="https://www.figma.com" target="_blank">Buka Tautan <i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="https://thumbs.wokwi.com/projects/374716787392809985/social/1693616626039.png" wokwi alt="Proyek 2">
+            <div class="p-body">
+              <h3>Wokwi</h3>
+              <p>Main simulasi mini controller</p>
+              <a href="https://wokwi.com" target="_blank">Buka Tautan <i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="https://content.instructables.com/FTT/86C5/M0ZAVKAT/FTT86C5M0ZAVKAT.png?auto=webp&fit=bounds&frame=1" alt="Proyek 3">
+            <div class="p-body">
+              <h3>Thinkercad</h3>
+              <p>Design skibidi toilet 3D</p>
+              <a href="https://www.tinkercad.com" target="_blank">Buka Tautan <i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: CERTIFICATES & ACHIEVEMENTS -->
+    <section class="slide" id="achievements">
+      <div class="slide-inner">
+        <h2 class="slide-title">CERTIFICATES & ACHIEVEMENTS</h2>
+        <div class="cards-three">
+          <article class="panel">
+            <img src="img/AIopportunity.jpg" alt="Sertifikat AI Opportunity" class="achieve-img">
+            <span class="tag-badge">SERTIFIKAT</span>
+            <h3>AI Opportunity</h3>
+            <p>Cuma cara pake gemini doang sih aku nangkepnya</p>
+            <a href="https://aiopportunity.mounev.com" target="_blank" rel="noopener" class="achieve-link"> Lihat Sertifikat <i class="fas fa-external-link-alt"></i></a>
+          </article>
+          <article class="panel">
+            <img src="img/Medal.jpg" alt="Prestasi IID" class="achieve-img">
+            <span class="tag-badge">PRESTASI</span>
+            <h3>Gold medal IID</h3>
+            <p>Bau-nya nular</p>
+            <a href="https://iid-official.com" target="_blank" rel="noopener" class="achieve-link"> Lihat Bukti <i class="fas fa-external-link-alt"></i></a>
+          </article>
+          <article class="panel">
+            <img src="img/logoangkatan.png" alt="Isi apa yak?">
+            <span class="tag-badge">ORGANISASI</span>
+            <h3>Org luar</h3>
+            <p>Kerjanya nyemangatin org doang ;]</p>
+            <a href="https://www.instagram.com/velstraxera?hvrq=ODRnNm40bWk2ejQ0" target="_blank" rel="noopener"> <i class="fab fa-instagram"></i> @velstraxera</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+        <!-- SLIDE 6: CONTACT -->
+    <section class="slide" id="contact">
+      <div class="slide-inner two-col">
+        <div class="panel">
+          <h2 class="slide-title" style="margin-bottom: 1rem;">05 // CONTACT ME</h2>
+          <form id="contactForm" action="https://formspree.io/f/moedrbjg" method="POST">
+            <div class="field">
+              <label for="visitorName">Nama Pengunjung</label>
+              <input type="text" id="visitorName" name="nama"placeholder="Tulis namamu..." required>
+            </div>
+            <div class="field">
+              <label for="visitorEmail">Email</label>
+              <input type="email" id="visitorEmail" name="email" placeholder="email@google.com" required>
+            </div>
+            <div class="field">
+              <label for="visitorMessage">Pesan</label>
+              <textarea id="visitorMessage" name="pesan" rows="3" placeholder="Ketik pesanmu di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn-main">Kirim Pesan <i class="fas fa-paper-plane"></i></button>
+            <p id="formStatus" class="status-text"></p>
+          </form>
+        </div>
+
+        <div class="panel social-panel">
+          <h3>JEJAK DIGITAL</h3>
+          <p>Mampir ke Ig yuk:</p>
+          <div class="social-grid">
+            <a href="instagram://user?username=asin_isa666" target="_blank" rel="noopener"> <i class="fab fa-instagram"></i> @asin_isa666
+            </a>
+
+          </div>
+
+          <!-- Kartu Meme DADAA / BYE BYEE -->
+          <div class="meme-bye-box">
+            <p class="meme-kaomoji">( づ｡◕‿‿◕｡)づ ✧･ﾟ:*</p>
+            <h4 class="meme-title">DADAA / BYE BYEE~</h4>
+            <p class="meme-sub">"Makasih udah mampir, jangan lupa berkunjung lagi yaaa (・_・)ノ"</p>
+          </div>
+
+          <button class="btn-ghost" onclick="goToSlide(0)" style="margin-top: 1rem; width: 100%;">
+            <i class="fas fa-undo"></i> Kembali ke Slide Awal
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="slide-footer">
+    <button id="prevBtn"><i class="fas fa-chevron-left"></i> Prev</button>
+    <span id="pageIndicator">01 / 06</span>
+    <button id="nextBtn">Next <i class="fas fa-chevron-right"></i></button>
+  </footer>
+    <!-- Pop-up Stiker Caution Saat Kelamaan di Satu Slide -->
+  <div id="idleCautionOverlay" class="caution-overlay" aria-hidden="true">
+    <div class="caution-pin" id="closeCautionBtn" title="Klik untuk menutup">
+      <div class="pin-top">
+        <i class="fas fa-exclamation-triangle"></i> CAUTION
+      </div>
+      <div class="pin-main">HEEEY</div>
+      <p class="pin-sub">
+        Don't stare for too long;<br>
+        Give other pages a shot too.
+      </p>
+      <span class="pin-dismiss">[ klik disini untuk lanjut ]</span>
+    </div>
+  </div>
+    <!-- Mini Avatar Chibi Jaykar (Gaya Squished Lucu + Bisa Manjat!) -->
+  <div id="miniAvatar" class="mini-avatar" title="Sentuh Jaykar!">
+    <div id="avatarBubble" class="avatar-bubble">Tempat dudukmu ada di sebelah Raja Iblis...</div>
+    <svg viewBox="0 0 140 155" class="avatar-svg">
+      <!-- Rambut Belakang Putih Mengembang -->
+      <path d="M26 60 Q14 115 32 130 L108 130 Q126 115 114 60 Z" fill="#f7f9fc" stroke="#2c2533" stroke-width="3.5" stroke-linejoin="round"/>
+
+      <!-- Sepatu / Kaki Chibi Pendek Gemas (Bisa Jalan & Manjat) -->
+      <rect id="legLeft" x="48" y="124" width="16" height="22" rx="8" fill="#1c1924" stroke="#2c2533" stroke-width="3.5"/>
+      <rect id="legRight" x="76" y="124" width="16" height="22" rx="8" fill="#1c1924" stroke="#2c2533" stroke-width="3.5"/>
+
+      <!-- Jubah & Seragam Komandan Chibi (Ungu Gelap + Hitam + Emas) -->
+      <path d="M44 92 L33 130 L107 130 L96 92 Z" fill="#32295c" stroke="#2c2533" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Rompi Dalam Hitam -->
+      <polygon points="70,94 49,130 91,130" fill="#1f1c2b"/>
+      <!-- Garis Emas Jubah -->
+      <path d="M56 93 L48 116 M84 93 L92 116 M46 116 Q70 107 94 116" fill="none" stroke="#e5c158" stroke-width="3" stroke-linecap="round"/>
+      <!-- Kerah & Permata Biru -->
+      <rect x="58" y="86" width="24" height="10" rx="4" fill="#1f1c2b" stroke="#2c2533" stroke-width="3"/>
+      <polygon points="70,88 65,94 70,100 75,94" fill="#29b6f6" stroke="#2c2533" stroke-width="1.5"/>
+
+      <!-- Tangan Kiri Chibi Bulat -->
+      <g id="armLeft">
+        <rect x="28" y="96" width="14" height="24" rx="7" fill="#32295c" stroke="#2c2533" stroke-width="3.5" transform="rotate(18 35 96)"/>
+        <circle cx="31" cy="119" r="6" fill="#825f52" stroke="#2c2533" stroke-width="3"/>
+      </g>
+
+      <!-- Tangan Kanan Chibi (Melambai & Manjat!) -->
+      <g id="avatarWaveArm">
+        <rect x="98" y="96" width="14" height="24" rx="7" fill="#32295c" stroke="#2c2533" stroke-width="3.5" transform="rotate(-18 105 96)"/>
+        <circle cx="109" cy="119" r="6" fill="#825f52" stroke="#2c2533" stroke-width="3"/>
+      </g>
+
+      <!-- Telinga Elf Runcing Chibi -->
+      <path d="M31 62 L6 52 L32 76 Z" fill="#825f52" stroke="#2c2533" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M109 62 L134 52 L108 76 Z" fill="#825f52" stroke="#2c2533" stroke-width="3.5" stroke-linejoin="round"/>
+
+      <!-- Kepala Chibi Squished / Chubby (Kulit Tan) -->
+      <path d="M28 56 Q28 24 70 24 Q112 24 112 56 Q114 88 70 88 Q26 88 28 56 Z" fill="#825f52" stroke="#2c2533" stroke-width="3.5"/>
+
+      <!-- Mata Kiri (Gaya Mengantuk / Half-Lidded Biru Es) -->
+      <ellipse cx="52" cy="64" rx="10" ry="8.5" fill="#ffffff" stroke="#2c2533" stroke-width="2.5"/>
+      <circle id="pupilL" cx="52" cy="65" r="5" fill="#29b6f6"/>
+      <circle cx="50" cy="63" r="1.8" fill="#ffffff"/>
+      <!-- Kelopak Mata Datar Khas Gambar Referensi -->
+      <path d="M40 58 L64 60 L64 53 L40 53 Z" fill="#825f52"/>
+      <line x1="40" y1="59" x2="64" y2="61" stroke="#2c2533" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Mata Kanan (Gaya Mengantuk / Half-Lidded Biru Es) -->
+      <ellipse cx="88" cy="64" rx="10" ry="8.5" fill="#ffffff" stroke="#2c2533" stroke-width="2.5"/>
+      <circle id="pupilR" cx="88" cy="65" r="5" fill="#29b6f6"/>
+      <circle cx="86" cy="63" r="1.8" fill="#ffffff"/>
+      <path d="M76 60 L100 58 L100 53 L76 53 Z" fill="#825f52"/>
+      <line x1="76" y1="61" x2="100" y2="59" stroke="#2c2533" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Poni Rambut Putih Lebat & Helai Samping -->
+      <path d="M25 62 Q28 20 70 20 Q112 20 115 62 Q103 44 96 58 Q88 38 78 56 Q70 36 62 56 Q52 38 44 58 Q37 44 25 62 Z" fill="#ffffff" stroke="#2c2533" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Helai Rambut Panjang di Pipi -->
+      <path d="M27 52 Q21 82 31 102 Q38 82 37 56 Z" fill="#ffffff" stroke="#2c2533" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M113 52 Q119 82 109 102 Q102 82 103 56 Z" fill="#ffffff" stroke="#2c2533" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Kepang Kecil di Samping -->
+      <path d="M31 48 L47 51 L45 56 L30 53 Z" fill="#e6ebf5" stroke="#2c2533" stroke-width="2"/>
+
+      <!-- Mulut Chibi Mungil -->
+      <path d="M66 78 Q70 80 74 78" fill="none" stroke="#2c2533" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
